@@ -1,0 +1,23 @@
+{
+  "n_dense": 1,
+  "dense_0": 128,
+  "dropout": 0.0,
+  "trans_d_model": 128,
+  "trans_n_heads": 16,
+  "trans_n_layers": 6,
+  "trans_dim_feedforward": 512,
+  "trans_dropout": 0.0,
+  "lr": 0.00043337311542033667,
+  "weight_decay": 6.007656980655718e-07,
+  "batch_size": 16,
+  "phys_lambda": 5.5,
+  "cluster_emb_dim": 16,
+  "domain_lambda": 0.75,
+  "grl_lambda": 1.0,
+  "domain_h1": 128,
+  "domain_h2": 64,
+  "domain_hidden": [
+    64,
+    32
+  ]
+}

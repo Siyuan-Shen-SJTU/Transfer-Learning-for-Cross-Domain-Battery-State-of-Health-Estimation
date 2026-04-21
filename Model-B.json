@@ -1,0 +1,16 @@
+{
+  "n_dense": 1,
+  "dense_0": 64,
+  "dropout": 0.0,
+  "trans_n_layers": 4,
+  "trans_n_heads": 16,
+  "trans_d_model": 96,
+  "trans_dim_feedforward": 256,
+  "trans_dropout": 0.4,
+  "lr": 3.909126204658575e-05,
+  "weight_decay": 7.231622772541745e-05,
+  "batch_size": 8,
+  "phys_lambda": 0.0,
+  "cluster_emb_dim": 16,
+  "collapse_lambda": 0.63
+}
