@@ -19,5 +19,6 @@
   "domain_hidden": [
     64,
     32
-  ]
+  ],
+  "legacy_module_sha256": "169a55999816b76fe984c4bb63ae52d64b05d25770d0470f07a3d356137d7676"
 }
