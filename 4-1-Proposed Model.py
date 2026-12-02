@@ -2,8 +2,7 @@
 # -*- coding: utf-8 -*-
 """Train the proposed domain-adversarial model or source-only candidate A from Excel.
 
-python "4-1-Proposed Model.py" --model proposed
-python "4-1-Proposed Model.py" --model A
+python "4-1-Proposed Model.py"
 Use --smoke-test for a real optimization step or --epochs to limit training.
 """
 from __future__ import annotations

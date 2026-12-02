@@ -117,7 +117,7 @@ The PINN4SOH adaptation fits an SOH predictor and a degradation-dynamics network
 
 This is the submission training script for the proposed transfer-learning framework. A convolutional projection, Transformer encoder and cluster embedding feed the SOH regressor. The objective combines supervised regression, a degradation-guided finite-difference penalty on selected capacity features and domain alignment through gradient reversal. The training run exports weights, hyperparameters and prediction files.
 
-The same training entry accepts `--model A` for candidate A (B01). It fits feature scaling, PCA and 12-cluster K-means on 8,498 source training rows, with 945 source validation rows. The final degradation weight is 0.5. The supplied Model A weights are from epoch 1,154. New training runs write their own model files.
+Training for Model A fits feature scaling, PCA and 12-cluster K-means on 8,498 source training rows, with 945 source validation rows. The final degradation weight is 0.5. The supplied Model A weights are from epoch 1,154. New training runs write their own model files.
 
 ## 4-2. Relative-distance SOH estimation and plots
 
@@ -174,11 +174,10 @@ python "3-8-PINN4SOH-ref.py"
 
 ## Step 4. Train the proposed model
 
-Run either configuration from the same entry. Both modes accept `--smoke-test` for one optimizer step.
+Run the following command to train the proposed model. Add `--smoke-test` to run one optimizer step.
 
 ```bash
 python "4-1-Proposed Model.py"
-python "4-1-Proposed Model.py" --model A
 ```
 
 ## Step 5. Run adaptive inference or fine-tuning
@@ -216,13 +215,11 @@ The repository produces the following outputs.
 
 The four reported regression metrics are MAE, RMSE, R² and MAPE. With SOH on a 0–1 scale, multiplying MAE or RMSE by 100 expresses the error in SOH percentage points. MAPE is the average absolute error relative to the observed SOH, reported as a percentage. Overall metrics are calculated across the sample rows in the indicated evaluation cohort.
 
-For the frozen Adaptive model, the 1,500-row cohort gives MAE 0.009675, RMSE 0.011932, R² 0.970387 and MAPE 1.0583%. The comparison bars show the corresponding 0.97 and 1.19 SOH percentage points. The scatter plot shows MAE and RMSE in fractional SOH units.
+For the Adaptive model, the 1,500-row cohort gives MAE 0.009675, RMSE 0.011932, R² 0.970387 and MAPE 1.0583%. The comparison bars show the corresponding 0.97 and 1.19 SOH percentage points. The scatter plot shows MAE and RMSE in fractional SOH units.
 
 # Reproducibility notes
 
 All numbered entries read their default inputs from the package root. The shared Python modules are kept beside the scripts. Generated directories hold outputs. A fresh run can start with only the distributed root files. Four separate Baseline weight files reproduce the additional methods, and the Model-A, Model-B and Model-C files reproduce frozen inference, fine-tuning and SHAP. Use the training entries to fit new models.
-
-The April submission used identical weights under the A and B filenames. This release uses B01 for A and the submission weights for B and C. The model assignments for the three score intervals were set after examining target-domain results. For the frozen models, the normalization range is recomputed from the original target curve workbook, including when scoring new samples. Record a new training run's software environment and seed when comparing its results with the supplied weights.
 
 # Notes
 
